@@ -26,6 +26,23 @@ app.get('/api/inventaris/', (c) => {
   })
 })
 
+app.get('/api/inventaris/:id', (c) => {
+  const searchByID = Number(c.req.param('id'))
+  const foundItem = inventaris.find((item) => item.id === searchByID)
+
+  if(!foundItem) {
+    return c.json({
+      message: 'Barang gak ketemu!'
+    }, 404)
+  }
+
+  return c.json({
+    message: 'Barang ketemu!',
+    data: foundItem
+  })
+
+})
+
 serve({
   fetch: app.fetch,
   port: 3000
