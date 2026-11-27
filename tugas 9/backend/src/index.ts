@@ -19,7 +19,7 @@ const inventaris: Barang[] = [
   { id: 6, name: 'Mouse', category: 'Perangkat Keras', quantity: 5},
 ]
 
-app.get('/api/inventaris/', (c) => {
+app.get('/api/inventaris', (c) => {
   return c.json({
     message: 'Berhasil mengambil data-data Inventaris.',
     data: inventaris
@@ -41,6 +41,21 @@ app.get('/api/inventaris/:id', (c) => {
     data: foundItem
   })
 
+})
+
+app.post('/api/inventaris', async (c) => {
+  const body = await c.req.json()
+  const newItem: Barang = {
+    id: inventaris.length + 1,
+    name: body.name,
+    category: body.category,
+    quantity: Number(body.quantity)
+  }
+  inventaris.push(newItem)
+  return c.json({
+    message: 'Barang baru, baru saja di tambahkan!',
+    data: newItem
+  }, 201)
 })
 
 serve({
